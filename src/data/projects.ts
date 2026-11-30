@@ -13,7 +13,7 @@ export type Project = {
   screenshot?: { src: string; alt: string; preview?: string };
   appStores?: { label: string; url: string; platform: "ios" | "android" }[];
   contributionHeading?: string;
-  visibility: "public" | "private" | "unknown";
+  visibility: "public" | "private" | "local" | "unknown";
   theme: string;
   visual:
     | "quote"
@@ -28,7 +28,8 @@ export type Project = {
     | "trading"
     | "scooter"
     | "doctor"
-    | "care-watch";
+    | "care-watch"
+    | "podcast";
   challenge: string;
   solution: string;
   features: string[];
@@ -232,6 +233,29 @@ export const projects: Project[] = [
       "Lokalt körda AI-modeller",
       "Byggt för socialtjänstens arbetsflöden",
       "Fokus på sekretess och datakontroll",
+    ],
+  },
+  {
+    slug: "podcast-studio",
+    name: "Podcast Studio",
+    eyebrow: "Lokal AI för videoproduktion",
+    summary: "Från långa poddavsnitt till korta videoklipp för sociala medier.",
+    description:
+      "Ett lokalt verktyg som transkriberar långa inspelningar och föreslår vilka avsnitt som passar som korta klipp. Python och FFmpeg klipper, anpassar bildutsnittet och exporterar videon för sociala medier.",
+    category: "AI & automation",
+    tags: ["Lokal AI", "Python", "FFmpeg"],
+    visibility: "local",
+    theme: "lavender",
+    visual: "podcast",
+    challenge:
+      "Det tar tid att gå igenom en lång videopodd, hitta avsnitt som fungerar som fristående klipp och anpassa varje klipp för en stående skärm.",
+    solution:
+      "Podcast Studio transkriberar inspelningen med KB-Whisper. En lokal språkmodell analyserar texten och föreslår klipp med start- och sluttider. Användaren kan granska och justera klippen och undertexterna innan Python och FFmpeg exporterar dem till MP4 i 9:16.",
+    features: [
+      "Svensk transkribering med KB-Whisper på den egna datorn",
+      "Klippförslag med tidsstämplar från en lokalt körd språkmodell",
+      "Redigerbara klipptider, bildutsnitt och undertexter",
+      "Export av stående MP4-video i 9:16, med eller utan inbrända undertexter",
     ],
   },
   {

@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  AudioLines,
   CalendarDays,
   Check,
   FileText,
@@ -10,6 +11,8 @@ import {
   LockKeyhole,
   MapPin,
   Plus,
+  RectangleVertical,
+  Scissors,
   ShieldCheck,
   Sparkles,
   TrendingUp,
@@ -22,6 +25,27 @@ import {
 } from "lucide-react";
 import type { Project } from "@/data/projects";
 import Image from "next/image";
+
+const appProjectCovers = {
+  doctor: {
+    FirstIcon: CalendarDays,
+    DeviceIcon: Video,
+    LastIcon: HeartPulse,
+    label: "Illustration av tidsbokning och digitala läkarbesök",
+  },
+  "care-watch": {
+    FirstIcon: MapPin,
+    DeviceIcon: Watch,
+    LastIcon: HeartPulse,
+    label: "Illustration av en GPS-klocka och uppföljning av hälsouppgifter",
+  },
+  podcast: {
+    FirstIcon: AudioLines,
+    DeviceIcon: Scissors,
+    LastIcon: RectangleVertical,
+    label: "Illustration av hur en poddinspelning blir ett stående videoklipp",
+  },
+};
 
 function BrowserBar({ title }: { title: string }) {
   return (
@@ -66,24 +90,23 @@ export function ProjectVisual({
       </div>
     );
   }
-  if (project.visual === "doctor" || project.visual === "care-watch") {
-    const isDoctor = project.visual === "doctor";
-    const DeviceIcon = isDoctor ? Video : Watch;
-    const FirstIcon = isDoctor ? CalendarDays : MapPin;
+  if (
+    project.visual === "doctor" ||
+    project.visual === "care-watch" ||
+    project.visual === "podcast"
+  ) {
+    const { DeviceIcon, FirstIcon, LastIcon, label } =
+      appProjectCovers[project.visual];
     return (
       <div
         className={`project-visual theme-${project.theme} app-project-cover ${large ? "visual-large" : ""}`}
         role="img"
-        aria-label={
-          isDoctor
-            ? "Illustration av tidsbokning och digitala läkarbesök"
-            : "Illustration av en GPS-klocka och uppföljning av hälsouppgifter"
-        }
+        aria-label={label}
       >
         <div className="app-project-diagram" aria-hidden="true">
           <span className="app-project-node"><FirstIcon size={28} /></span>
           <span className="app-project-device"><DeviceIcon size={52} strokeWidth={1.4} /></span>
-          <span className="app-project-node"><HeartPulse size={28} /></span>
+          <span className="app-project-node"><LastIcon size={28} /></span>
         </div>
       </div>
     );
