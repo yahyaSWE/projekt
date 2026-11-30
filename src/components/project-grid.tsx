@@ -3,11 +3,12 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { categories, profile, projects } from "@/data/projects";
+import { categories, categoryTones, profile, projects } from "@/data/projects";
 import { ProjectVisual } from "./project-visual";
 
 export function ProjectGrid() {
-  const [category, setCategory] = useState<string>("Alla projekt");
+  const [category, setCategory] =
+    useState<(typeof categories)[number]>("Alla projekt");
   const [query, setQuery] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
   const filtered = projects.filter(
@@ -24,20 +25,17 @@ export function ProjectGrid() {
       aria-labelledby="projects-heading"
     >
       <div className="section-heading">
-        <div>
-          <p className="eyebrow">
-            <span className="tiny-cross">+</span> UTVALDA ARBETEN
-          </p>
-          <h1 id="projects-heading">
-            Idéer som blivit verklighet<span className="olive-text">.</span>
-          </h1>
-        </div>
+        <h1 id="projects-heading">
+          Idéer som blivit verklighet<span className="accent-text">.</span>
+        </h1>
       </div>
       <div className="project-controls">
         <div className="filter-list" aria-label="Filtrera projekt">
           {categories.map((c) => (
             <button
               key={c}
+              type="button"
+              data-tone={c === "Alla projekt" ? undefined : categoryTones[c]}
               className={
                 category === c ? "filter-button selected" : "filter-button"
               }
@@ -79,6 +77,7 @@ export function ProjectGrid() {
         {filtered.map((project, index) => (
           <article
             key={project.slug}
+            data-tone={categoryTones[project.category]}
             className={`project-card ${index === 0 && category === "Alla projekt" && !query ? "featured-card" : ""}`}
           >
             <div className="project-card-media">
@@ -89,7 +88,7 @@ export function ProjectGrid() {
             </div>
             <div className="project-card-info">
               <div className="project-meta">
-                <span>{project.category}</span>
+                <span className="project-category">{project.category}</span>
                 {project.result && (
                   <span className="result-tag">0 → 3 mkr</span>
                 )}

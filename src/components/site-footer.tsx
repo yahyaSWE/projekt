@@ -13,7 +13,7 @@ export function SiteFooter() {
             <h2>
               En idé som behöver
               <br />
-              bli verklighet<span className="olive-text">?</span>
+              bli verklighet<span className="accent-text">?</span>
             </h2>
             <p>
               Jag gillar att prata om teknik, produkter och problem värda att

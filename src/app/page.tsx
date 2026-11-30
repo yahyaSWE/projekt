@@ -20,7 +20,7 @@ export default function Home() {
                 <br />
                 Fokuserad på
                 <br />
-                <span className="olive-text">det den gör möjligt.</span>
+                <span className="accent-text">det den gör möjligt.</span>
               </h2>
               <div className="about-signature">
                 Johan Blomdahl <span>↗</span>
@@ -42,19 +42,19 @@ export default function Home() {
                 bygga med den.
               </p>
               <div className="capabilities">
-                <div>
+                <div data-tone="blue">
                   <Code2 size={19} />
                   <span>Webb & produkt</span>
                 </div>
-                <div>
+                <div data-tone="violet">
                   <Sparkles size={19} />
                   <span>AI & automation</span>
                 </div>
-                <div>
+                <div data-tone="amber">
                   <Layers3 size={19} />
                   <span>E-handel & plattformar</span>
                 </div>
-                <div>
+                <div data-tone="teal">
                   <Workflow size={19} />
                   <span>Integrationer & MCP</span>
                 </div>

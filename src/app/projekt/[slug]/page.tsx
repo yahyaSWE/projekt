@@ -11,7 +11,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { Github } from "@/components/github-icon";
-import { projects } from "@/data/projects";
+import { categoryTones, projects } from "@/data/projects";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProjectVisual } from "@/components/project-visual";
@@ -39,18 +39,23 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <div id="top">
       <SiteHeader />
-      <main id="main" className="project-detail container">
+      <main
+        id="main"
+        className="project-detail container"
+        data-tone={categoryTones[project.category]}
+      >
         <Link className="back-link" href="/#projekt">
           <ArrowLeft size={16} /> Alla projekt
         </Link>
         <div className="detail-heading">
           <div>
             <p className="eyebrow">
-              {project.category} <span>/</span> {project.eyebrow}
+              <span className="project-category">{project.category}</span>
+              {project.eyebrow}
             </p>
             <h1>
               {project.name}
-              <span className="olive-text">.</span>
+              <span className="accent-text">.</span>
             </h1>
           </div>
           <div className="project-tags">

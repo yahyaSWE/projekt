@@ -1,5 +1,12 @@
 export type Category = "AI & automation" | "E-handel" | "Plattformar" | "Mobil";
 
+export const categoryTones = {
+  "AI & automation": "violet",
+  "E-handel": "amber",
+  Plattformar: "blue",
+  Mobil: "teal",
+} as const satisfies Record<Category, string>;
+
 export type Project = {
   slug: string;
   name: string;
