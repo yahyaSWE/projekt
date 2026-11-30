@@ -45,21 +45,24 @@ export function ProjectVisual({
   large?: boolean;
 }) {
   if (project.screenshot) {
+    const { src, alt, preview } = project.screenshot;
+    const loading = project.slug === "offertdirekt" ? "eager" : "lazy";
     return (
       <div
         className={`project-visual project-screenshot theme-${project.theme} ${large ? "visual-large" : ""}`}
       >
-        <Image
-          src={project.screenshot.src}
-          alt={project.screenshot.alt}
-          fill
-          sizes={
-            large
-              ? "(max-width: 600px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 72px), 1240px"
-              : "(max-width: 600px) calc(100vw - 40px), (max-width: 1100px) calc((100vw - 100px) / 2), 606px"
-          }
-          loading={project.slug === "offertdirekt" ? "eager" : "lazy"}
-        />
+        {!large && preview ? (
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={`${preview}-640.webp 640w, ${preview}-1280.webp 1280w`}
+              sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 800px) calc((100vw - 68px) / 2), (max-width: 1100px) calc((100vw - 100px) / 2), (max-width: 1352px) calc((100vw - 140px) / 2), 606px"
+            />
+            <Image src={src} alt={alt} fill loading={loading} />
+          </picture>
+        ) : (
+          <Image src={src} alt={alt} fill loading={loading} />
+        )}
       </div>
     );
   }

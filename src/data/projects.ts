@@ -10,7 +10,7 @@ export type Project = {
   tags: string[];
   repo?: string;
   website?: string;
-  screenshot?: { src: string; alt: string };
+  screenshot?: { src: string; alt: string; preview?: string };
   appStores?: { label: string; url: string; platform: "ios" | "android" }[];
   contributionHeading?: string;
   visibility: "public" | "private" | "unknown";
@@ -61,6 +61,7 @@ export const projects: Project[] = [
     repo: "https://github.com/yahyaSWE/offertdirekt",
     screenshot: {
       src: "/projects/offertdirekt.png",
+      preview: "/projects/previews/offertdirekt",
       alt: "Offertdirekts webbplats med röststyrd offertgenerering och BankID-signering",
     },
     appStores: [
@@ -191,6 +192,7 @@ export const projects: Project[] = [
     website: "https://elscootersweden.com/",
     screenshot: {
       src: "/projects/elscooter-sweden.png",
+      preview: "/projects/previews/elscooter-sweden",
       alt: "Elscooter Swedens e-handel med elfordon och produktkategorier",
     },
     visibility: "public",
@@ -245,6 +247,7 @@ export const projects: Project[] = [
     website: "https://devanor.com/",
     screenshot: {
       src: "/projects/devanor.png",
+      preview: "/projects/previews/devanor",
       alt: "Devanors webbplats med presentation av tjänster inom elektrisk design",
     },
     visibility: "private",
@@ -273,6 +276,7 @@ export const projects: Project[] = [
     repo: "https://github.com/yahyaSWE/CRM-sportative",
     screenshot: {
       src: "/projects/leadflow-crm.png",
+      preview: "/projects/previews/leadflow-crm",
       alt: "LeadFlows CRM-översikt med dagens möten, uppgifter och nya leads",
     },
     visibility: "public",
@@ -351,6 +355,7 @@ export const projects: Project[] = [
     repo: "https://github.com/yahyaSWE/bokio-rea",
     screenshot: {
       src: "/projects/bokforing.png",
+      preview: "/projects/previews/bokforing",
       alt: "Bokföringsprogrammets översikt med resultat, fakturor, rapporter och huvudbok",
     },
     visibility: "public",
@@ -379,6 +384,7 @@ export const projects: Project[] = [
     repo: "https://github.com/yahyaSWE/tibb.nu",
     screenshot: {
       src: "/projects/tibb.png",
+      preview: "/projects/previews/tibb",
       alt: "Tibb.nu med presentation av behandlingar, bokningar och kurser",
     },
     visibility: "public",
@@ -408,6 +414,7 @@ export const projects: Project[] = [
     website: "https://slowlax.se/",
     screenshot: {
       src: "/projects/slowlax.png",
+      preview: "/projects/previews/slowlax",
       alt: "Slowlax webbplats med kurser och medlemskap inom aktiehandel",
     },
     visibility: "unknown",

@@ -1,14 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { projects } from "@/data/projects";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          event.preventDefault();
+          setOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
       <div className="container header-inner">
         <Link
           href="/"
@@ -18,6 +28,7 @@ export function SiteHeader() {
           jb<span>.</span>
         </Link>
         <button
+          ref={menuButton}
           className="mobile-menu"
           type="button"
           aria-label={open ? "Stäng menyn" : "Öppna menyn"}

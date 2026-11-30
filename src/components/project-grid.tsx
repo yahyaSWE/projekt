@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { categories, profile, projects } from "@/data/projects";
@@ -9,6 +9,7 @@ import { ProjectVisual } from "./project-visual";
 export function ProjectGrid() {
   const [category, setCategory] = useState<string>("Alla projekt");
   const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
   const filtered = projects.filter(
     (p) =>
       (category === "Alla projekt" || p.category === category) &&
@@ -51,13 +52,21 @@ export function ProjectGrid() {
         <div className="project-search">
           <Search size={16} />
           <input
+            ref={searchInput}
             aria-label="Sök bland projekten"
             placeholder="Sök projekt"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           {query && (
-            <button onClick={() => setQuery("")} aria-label="Rensa sökningen">
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                searchInput.current?.focus();
+              }}
+              aria-label="Rensa sökningen"
+            >
               <X size={14} />
             </button>
           )}
@@ -72,16 +81,12 @@ export function ProjectGrid() {
             key={project.slug}
             className={`project-card ${index === 0 && category === "Alla projekt" && !query ? "featured-card" : ""}`}
           >
-            <Link
-              className="project-art-link"
-              href={`/projekt/${project.slug}/`}
-              aria-label={`Läs om ${project.name}`}
-            >
+            <div className="project-card-media">
               <ProjectVisual project={project} />
-              <span className="project-hover-arrow">
+              <span className="project-hover-arrow" aria-hidden="true">
                 <ArrowUpRight size={22} />
               </span>
-            </Link>
+            </div>
             <div className="project-card-info">
               <div className="project-meta">
                 <span>{project.category}</span>
@@ -89,13 +94,15 @@ export function ProjectGrid() {
                   <span className="result-tag">0 → 3 mkr</span>
                 )}
               </div>
-              <Link
-                href={`/projekt/${project.slug}/`}
-                className="project-title-link"
-              >
-                <h3>{project.name}</h3>
-                <ArrowUpRight size={21} />
-              </Link>
+              <h2 className="project-card-title">
+                <Link
+                  className="project-card-link"
+                  href={`/projekt/${project.slug}/`}
+                >
+                  {project.name}
+                  <ArrowUpRight size={21} aria-hidden="true" />
+                </Link>
+              </h2>
               <p>{project.description}</p>
               <div className="project-tags">
                 {project.tags.map((t) => (
@@ -116,6 +123,7 @@ export function ProjectGrid() {
             onClick={() => {
               setQuery("");
               setCategory("Alla projekt");
+              searchInput.current?.focus();
             }}
           >
             Visa alla projekt <ArrowUpRight size={16} />

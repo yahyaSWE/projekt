@@ -1,7 +1,8 @@
 :root {
   --background: #fafaf7;
   --text: #272b25;
-  --muted: #74776e;
+  --muted: #62675b;
+  --muted-olive: #59634e;
   --line: #e1e3da;
   --olive: #657247;
   --soft: #eff1e9;
@@ -164,6 +165,10 @@ button {
 }
 .mobile-menu {
   display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: 0;
   padding: 8px;
@@ -359,15 +364,15 @@ button {
 .filter-button {
   border: 1px solid transparent;
   background: transparent;
-  font-size: 11px;
+  font-size: 12px;
   padding: 10px 13px;
   border-radius: 5px;
   white-space: nowrap;
   transition:
     background 0.2s,
     color 0.2s;
-  color: #73786a;
-  min-height: 37px;
+  color: var(--muted-olive);
+  min-height: 44px;
 }
 .filter-button:hover {
   background: #eceee5;
@@ -379,25 +384,28 @@ button {
 .filter-button span {
   margin-left: 9px;
   font-size: 9px;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .project-search {
   border-bottom: 1px solid #d9ddcf;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #929789;
-  padding: 6px 0 8px;
-  width: 157px;
+  color: var(--muted-olive);
+  flex: 0 0 190px;
 }
 .project-search input {
   border: 0;
   background: transparent;
-  outline: none !important;
-  font-size: 11px;
+  font-size: 14px;
   min-width: 0;
-  width: 100%;
+  min-height: 44px;
+  flex: 1;
   color: var(--text);
+}
+.project-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .project-search:focus-within {
   border-color: var(--olive);
@@ -407,7 +415,14 @@ button {
   border: 0;
   background: none;
   padding: 0;
-  display: flex;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  border-radius: 5px;
+}
+.project-search button:hover {
+  background: var(--soft);
 }
 .project-grid {
   display: grid;
@@ -415,9 +430,24 @@ button {
   gap: 44px 28px;
 }
 .project-card {
+  position: relative;
   min-width: 0;
 }
-.project-art-link {
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+}
+.project-card-link:focus-visible {
+  outline: none;
+}
+.project-card-link:focus-visible::after {
+  outline: 3px solid #6d804b;
+  outline-offset: 5px;
+}
+.project-card-media {
   position: relative;
   display: block;
   overflow: hidden;
@@ -441,12 +471,12 @@ button {
     transform 0.25s;
   box-shadow: 0 2px 10px #0001;
 }
-.project-art-link:hover .project-hover-arrow,
-.project-art-link:focus-visible .project-hover-arrow {
+.project-card:has(.project-card-link:hover) .project-hover-arrow,
+.project-card:focus-within .project-hover-arrow {
   opacity: 1;
   transform: translateY(0);
 }
-.project-art-link:hover .app-window {
+.project-card:has(.project-card-link:hover) .app-window {
   transform: translateY(-4px) rotate(0deg);
 }
 .project-card-info {
@@ -471,30 +501,35 @@ button {
   font-size: 8px;
   letter-spacing: 0.4px;
 }
-.project-title-link {
+.project-card-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.project-title-link svg {
+.project-card-title svg {
   color: #6e7760;
   transition: transform 0.2s;
 }
-.project-title-link:hover svg {
+.project-card-link:hover svg,
+.project-card-link:focus-visible svg {
   transform: translate(2px, -2px);
 }
-.project-title-link h3 {
+.project-card-title {
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.7px;
 }
 .project-card-info > p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.85;
-  color: #74796c;
+  color: var(--muted);
   margin-top: 10px;
   max-width: 94%;
   min-height: 66px;
+}
+.project-card-info > :is(p, .project-meta, .project-tags) {
+  position: relative;
+  z-index: 2;
 }
 .project-tags {
   display: flex;
@@ -1939,13 +1974,13 @@ button {
   margin-top: 54px;
 }
 .detail-heading .eyebrow {
-  color: #7f886f;
-  font-size: 9px;
+  color: var(--muted-olive);
+  font-size: 12px;
   letter-spacing: 1.1px;
   flex-wrap: wrap;
 }
 .detail-heading .eyebrow > span {
-  color: #bdc4af;
+  color: inherit;
   margin: 0 6px;
 }
 .detail-heading h1 {
@@ -1960,7 +1995,7 @@ button {
 }
 .detail-summary {
   font-size: 21px;
-  color: #7a836d;
+  color: var(--muted-olive);
   margin-top: 13px;
   margin-bottom: 35px;
   line-height: 1.6;
@@ -2293,8 +2328,8 @@ button {
   margin: 15px 0 23px;
 }
 .detail-sidebar > .eyebrow {
-  color: #8c947e;
-  font-size: 9px;
+  color: var(--muted-olive);
+  font-size: 12px;
 }
 .detail-sidebar .button {
   font-size: 11px;
@@ -2312,8 +2347,8 @@ button {
   margin-bottom: 40px;
 }
 .detail-story > section > .eyebrow {
-  color: #939c85;
-  font-size: 8px;
+  color: var(--muted-olive);
+  font-size: 12px;
 }
 .detail-story h2 {
   font-size: 27px;
@@ -2497,10 +2532,6 @@ button {
   }
   .filter-button {
     padding: 9px 10px;
-    font-size: 10px;
-  }
-  .project-search {
-    width: 130px;
   }
   .detail-content {
     gap: 50px;
@@ -2576,20 +2607,10 @@ button {
     font-size: 10px;
   }
   .project-controls {
-    align-items: flex-start;
+    flex-wrap: wrap;
     gap: 13px;
-    flex-direction: column;
-  }
-  .project-search {
-    align-self: flex-end;
-    margin-top: -45px;
-    margin-bottom: 9px;
-  }
-  .filter-list {
-    padding-right: 110px;
   }
   .filter-button {
-    font-size: 10px;
     padding: 8px 9px;
   }
   .project-grid {
@@ -2939,11 +2960,10 @@ button {
     margin-top: 16px;
     gap: 9px;
   }
-  .project-title-link h3 {
+  .project-card-title {
     font-size: 20px;
   }
   .project-card-info > p {
-    font-size: 11px;
     line-height: 1.9;
     min-height: 84px;
   }
@@ -3069,12 +3089,15 @@ button {
     border-bottom: 1px solid var(--line);
     box-shadow: 0 16px 20px #28351c08;
     align-items: stretch;
-    gap: 22px;
+    gap: 8px;
     font-size: 14px;
   }
   .navigation.is-open {
     display: flex;
     flex-direction: column;
+  }
+  .navigation > a {
+    min-height: 44px;
   }
   .navigation .nav-contact {
     align-self: flex-start;
@@ -3173,6 +3196,8 @@ button {
     letter-spacing: 1.4px;
   }
   .project-controls {
+    align-items: stretch;
+    flex-direction: column;
     gap: 14px;
     margin-bottom: 23px;
   }
@@ -3181,18 +3206,14 @@ button {
     gap: 4px;
   }
   .filter-button {
-    font-size: 10px;
     padding: 9px 10px;
   }
   .project-search {
-    align-self: stretch;
-    margin: 0;
-    width: 100%;
-    padding: 9px 0 10px;
+    flex-basis: auto;
     gap: 10px;
   }
   .project-search input {
-    font-size: 12px;
+    font-size: 16px;
   }
   .project-grid {
     grid-template-columns: 1fr;
@@ -3515,12 +3536,11 @@ button {
   }
   .project-card-info > p {
     min-height: 0;
-    font-size: 12px;
     line-height: 1.8;
     margin-top: 8px;
     max-width: 100%;
   }
-  .project-title-link h3 {
+  .project-card-title {
     font-size: 22px;
   }
   .project-meta {
@@ -3630,7 +3650,6 @@ button {
     gap: 10px;
   }
   .detail-heading .eyebrow {
-    font-size: 7px;
     gap: 5px;
     letter-spacing: 1px;
     line-height: 1.9;
