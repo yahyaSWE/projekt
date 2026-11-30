@@ -1,6 +1,6 @@
 # Johan Blomdahl – Portfolio
 
-Svensk portfolio byggd med Next.js App Router, React och TypeScript. Elva projekt med kategorifilter, sökning och separata projektsidor. Ljus design med olivgröna accenter och responsiv mobilmeny.
+Svensk portfolio byggd med Next.js App Router, React och TypeScript. Projekt med kategorifilter, sökning och separata projektsidor. Ljus design med olivgröna accenter och responsiv mobilmeny.
 
 ## Kör lokalt
 
@@ -17,7 +17,7 @@ npm run dev
 
 - `src/data/projects.ts`: namn, kontakt, projekttexter, teknikval, ordning, GitHub-länkar, webbplatser, appbutiker, skärmbilder och resultat. LinkedIn, e-post och telefon uppdateras i `profile`.
 - `public/projects/`: Johans skärmbilder för Offertdirekt, Elscooter Sweden, Devanor, LeadFlow CRM, Bokföring, Tibb.nu och Slowlax. Bilderna visas i sin helhet på kort och projektsidor och kan öppnas i full storlek från projektsidan.
-- `src/components/project-visual.tsx`: visar projektets skärmbild om `screenshot` finns i datafilen. Övriga projekt använder kodritade illustrationer märkta **Gränssnittsskiss**.
+- `src/components/project-visual.tsx`: visar projektets skärmbild om `screenshot` finns i datafilen. Övriga projekt använder illustrationer eller märkta gränssnittsskisser.
 - `src/app/globals.css`: färger, typografi och responsiv layout.
 - `src/app/layout.tsx`: sidtitel och sökmetadata.
 

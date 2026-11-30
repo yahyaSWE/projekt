@@ -26,7 +26,9 @@ export type Project = {
     | "commerce"
     | "health"
     | "trading"
-    | "scooter";
+    | "scooter"
+    | "doctor"
+    | "care-watch";
   challenge: string;
   solution: string;
   features: string[];
@@ -86,6 +88,65 @@ export const projects: Project[] = [
       "Signering med BankID",
       "App för iOS och Android samt webbversion",
       "Separat adminpanel",
+    ],
+  },
+  {
+    slug: "dr-chat",
+    name: "Dr Chat",
+    eyebrow: "Digitala läkarbesök i Irak",
+    summary: "Från tidsbokning till läkarbesök i samma app.",
+    description:
+      "En fullskalig vårdplattform för Irak där patienter bokar tid och träffar sin läkare online. Läkare och administratörer har en separat backoffice för att hantera verksamheten.",
+    category: "Mobil",
+    tags: ["Tidsbokning", "Digitala läkarbesök", "Backoffice"],
+    appStores: [
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/iq/app/dr-chat/id6754442498",
+        platform: "ios",
+      },
+    ],
+    visibility: "public",
+    theme: "blue",
+    visual: "doctor",
+    challenge:
+      "Att göra det enklare för patienter i Irak att boka ett läkarbesök och delta på distans, samtidigt som vårdpersonalen behöver kunna hantera bokningarna.",
+    solution:
+      "Patienten väljer en tid och ansluter till mötet via mobilen. Läkare har en egen vy för tillgänglighet, bokningar och konsultationer, och administratörer har ett separat gränssnitt för att hantera tjänsten.",
+    features: [
+      "Tidsbokning med läkare i mobilappen",
+      "Digitala konsultationer med ljud eller video",
+      "Backoffice för läkare och administratörer",
+    ],
+  },
+  {
+    slug: "livkoll365",
+    name: "Livkoll365",
+    eyebrow: "En GPS-klocka för trygghet i hemmet",
+    summary: "Samtal från klockan och uppföljning i backoffice.",
+    description:
+      "En app som kopplar samman GPS-klockor för äldre som bor hemma med ett backoffice. Användaren kan ringa direkt från klockan, och hälsouppgifter skickas till behöriga administratörer och läkare.",
+    category: "Mobil",
+    tags: ["GPS-klockor", "Samtal", "Backoffice"],
+    website: "https://www.livkoll.se/",
+    appStores: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.livkoll.tracker",
+        platform: "android",
+      },
+    ],
+    visibility: "public",
+    theme: "mint",
+    visual: "care-watch",
+    challenge:
+      "Att ge äldre ett enkelt sätt att ringa från en enhet de redan bär på sig och samla information från den anslutna klockan för uppföljning.",
+    solution:
+      "GPS-klockan hanterar samtal och skickar hälsouppgifter från enheten. I backoffice kan behöriga administratörer och läkare ta del av uppgifterna för uppföljning.",
+    features: [
+      "Anslutning till GPS-klockor",
+      "Samtal direkt från klockan",
+      "Hälsouppgifter för uppföljning i backoffice",
     ],
   },
   {

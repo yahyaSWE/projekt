@@ -1,15 +1,20 @@
 import {
   ArrowRight,
+  CalendarDays,
   Check,
   FileText,
   Folder,
   House,
+  HeartPulse,
   Leaf,
   LockKeyhole,
+  MapPin,
   Plus,
   ShieldCheck,
   Sparkles,
   TrendingUp,
+  Video,
+  Watch,
   CircleCheck,
   BookOpen,
   Layers3,
@@ -55,6 +60,28 @@ export function ProjectVisual({
           }
           loading={project.slug === "offertdirekt" ? "eager" : "lazy"}
         />
+      </div>
+    );
+  }
+  if (project.visual === "doctor" || project.visual === "care-watch") {
+    const isDoctor = project.visual === "doctor";
+    const DeviceIcon = isDoctor ? Video : Watch;
+    const FirstIcon = isDoctor ? CalendarDays : MapPin;
+    return (
+      <div
+        className={`project-visual theme-${project.theme} app-project-cover ${large ? "visual-large" : ""}`}
+        role="img"
+        aria-label={
+          isDoctor
+            ? "Illustration av tidsbokning och digitala läkarbesök"
+            : "Illustration av en GPS-klocka och uppföljning av hälsouppgifter"
+        }
+      >
+        <div className="app-project-diagram" aria-hidden="true">
+          <span className="app-project-node"><FirstIcon size={28} /></span>
+          <span className="app-project-device"><DeviceIcon size={52} strokeWidth={1.4} /></span>
+          <span className="app-project-node"><HeartPulse size={28} /></span>
+        </div>
       </div>
     );
   }

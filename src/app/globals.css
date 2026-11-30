@@ -4263,6 +4263,52 @@ button {
     align-items: flex-start;
   }
 }
+.app-project-cover {
+  display: grid;
+  place-items: center;
+  color: #265366;
+}
+.app-project-cover.theme-mint {
+  color: #2e5a43;
+}
+.app-project-diagram {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(84px, 1.5fr) minmax(44px, 1fr);
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  width: min(78%, 300px);
+}
+.app-project-diagram::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: 50%;
+  border-top: 1px dashed currentColor;
+  opacity: 0.35;
+}
+.app-project-node,
+.app-project-device {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-shadow: 0 12px 28px #23392b14;
+}
+.app-project-node {
+  width: clamp(44px, 8vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 18px;
+}
+.app-project-device {
+  width: clamp(78px, 13vw, 112px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, currentColor 20%, white);
+  border-radius: 30px;
+}
+.app-project-cover.visual-large .app-project-diagram {
+  width: min(84%, 480px);
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
